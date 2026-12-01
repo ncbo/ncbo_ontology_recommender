@@ -12,7 +12,7 @@ module OntologyRecommender
       def get_annotations(input, input_type, delimiter, ontologies)
         if input.strip.size == 0 then return [] end
         logger =  @logger = Kernel.const_defined?('LOGGER') ? Kernel.const_get('LOGGER') : Logger.new(STDOUT)
-        logger.info('Obtaining annotations from the Annotator')
+        logger.debug('Obtaining annotations from the Annotator')
         annotator = Annotator::Models::NcboAnnotator.new
         # Obtains the annotations done with all BioPortal ontologies. All these annotations will be used later, to
         # compute the maximum coverage score possible, which will be used to normalize the coverage score
@@ -28,7 +28,7 @@ module OntologyRecommender
                                                   whole_word_only: true,
                                                   with_synonyms: true,
                                               })
-        @logger.info('TIME - Annotator call: ' + (Time.now-time_annotator).to_s + ' sec.')
+        @logger.debug('TIME - Annotator call: ' + (Time.now-time_annotator).to_s + ' sec.')
         custom_annotations = [ ]
         annotations.each do |ann|
           ann.annotations.each do |a|
@@ -36,11 +36,11 @@ module OntologyRecommender
             custom_annotations.push(custom_annotation)
           end
         end
-        @logger.info('Annotations obtained: ' + custom_annotations.size.to_s)
+        @logger.debug('Annotations obtained: ' + custom_annotations.size.to_s)
         # If the input type is 'keywords', only the annotations that represent whole keywords are kept.
         if input_type == 2
           custom_annotations = get_keyword_annotations(input, delimiter, custom_annotations)
-          @logger.info('Annotations kept: ' + custom_annotations.size.to_s)
+          @logger.debug('Annotations kept: ' + custom_annotations.size.to_s)
         end
 
         return custom_annotations
