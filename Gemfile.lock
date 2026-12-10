@@ -8,12 +8,13 @@ GIT
 
 GIT
   remote: https://github.com/ncbo/goo.git
-  revision: 21ed8a9073b081fe27a154c0a56e4f2d0257f9af
+  revision: d56b554256e7f093c13b0911113894f67ab96948
   branch: main
   specs:
     goo (0.0.2)
       activesupport
       addressable (~> 2.8)
+      benchmark
       pry
       rdf
       rdf-raptor
@@ -29,10 +30,11 @@ GIT
 
 GIT
   remote: https://github.com/ncbo/ncbo_annotator.git
-  revision: ce6b78fa24b1b78756cbe1c64c503b5a47bd6448
+  revision: 7e5449c85929d6cd16e789336fa20016c3ddd587
   branch: master
   specs:
     ncbo_annotator (0.0.1)
+      benchmark
       goo
       ontologies_linked_data
       redis
@@ -40,12 +42,13 @@ GIT
 
 GIT
   remote: https://github.com/ncbo/ontologies_linked_data.git
-  revision: ca897f22355c0824a5e0df7819bfcc96ac6c1c1c
+  revision: 0a79bfeb0474a06c8e6007fe990afb987640ddfb
   branch: master
   specs:
     ontologies_linked_data (0.0.1)
       activesupport
       bcrypt
+      benchmark
       csv
       down (~> 5.0)
       goo
@@ -80,6 +83,7 @@ GEM
     base64 (0.3.0)
     bcp47_spec (0.2.1)
     bcrypt (3.1.22)
+    benchmark (0.5.0)
     bigdecimal (3.3.1)
     builder (3.3.0)
     coderay (1.1.3)
