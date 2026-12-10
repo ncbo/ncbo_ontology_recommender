@@ -79,19 +79,7 @@ module OntologyRecommender
       end
 
       def get_number_of_classes(ont_acronym)
-        if @metrics_hash.nil?
-          @metrics_hash = {}
-          subs = retrieve_latest_submissions
-
-          subs.each do |acronym, sub|
-            begin
-              cls_count = sub.class_count(@logger)
-              @metrics_hash[acronym] = cls_count
-            rescue Exception => e
-              @logger.error(e.message + "\n" + e.backtrace.join("\n\t"))
-            end
-          end
-        end
+        @metrics_hash ||= self.class.class_counts(@logger)
 
         cls_count = @metrics_hash[ont_acronym]
         # if cls_count is not found, nil is returned
@@ -99,11 +87,52 @@ module OntologyRecommender
         cls_count
       end
 
-      def retrieve_latest_submissions(options={})
-        includes = LinkedData::Models::OntologySubmission.goo_attrs_to_load()
-        includes << :submissionStatus unless includes.include?(:submissionStatus)
-        # load metrics for all submissions (needed for getting class counts)
-        includes << {metrics: :classes}
+      @class_counts_lock = Mutex.new
+      @class_counts_cache = nil
+
+      # A load where some submissions failed is retried after this many seconds instead of the full TTL
+      PARTIAL_CLASS_COUNTS_TTL = 60
+
+      # Class counts for the latest parsed submission of every ontology, as a Hash |acronym, count|.
+      # Loading them means reading every RDF submission from the triplestore, so the result is
+      # cached per process for OntologyRecommender.settings.class_count_cache_ttl seconds.
+      def self.class_counts(logger)
+        ttl = (OntologyRecommender.settings.class_count_cache_ttl || 0).to_i
+        return load_class_counts(logger).first if ttl <= 0
+
+        @class_counts_lock.synchronize do
+          now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          if @class_counts_cache.nil? || now >= @class_counts_cache[:expires_at]
+            counts, complete = load_class_counts(logger)
+            ttl = [ttl, PARTIAL_CLASS_COUNTS_TTL].min unless complete
+            @class_counts_cache = { counts: counts.freeze, expires_at: now + ttl }
+          end
+          @class_counts_cache[:counts]
+        end
+      end
+
+      def self.clear_class_counts_cache
+        @class_counts_lock.synchronize { @class_counts_cache = nil }
+      end
+
+      # Returns [counts, complete], where complete is false if any submission's count failed to load
+      def self.load_class_counts(logger)
+        counts = {}
+        complete = true
+        retrieve_latest_submissions.each do |acronym, sub|
+          begin
+            counts[acronym] = sub.class_count(logger)
+          rescue StandardError => e
+            complete = false
+            logger.error(e.message + "\n" + e.backtrace.join("\n\t"))
+          end
+        end
+        [counts, complete]
+      end
+
+      def self.retrieve_latest_submissions(options={})
+        # Only the attributes needed to pick the latest submission and compute its class count
+        includes = [:submissionId, :hasOntologyLanguage, { ontology: [:acronym], metrics: [:classes, :individuals] }]
         submissions_query = LinkedData::Models::OntologySubmission.where(submissionStatus: [code: "RDF"])
         include_views = options[:also_include_views] || false
         submissions_query = submissions_query.filter(Goo::Filter.new(ontology: [:viewOf]).unbound) unless include_views
