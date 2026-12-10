@@ -41,6 +41,24 @@ class TestAnnotatorHelper < TestCase
     assert_equal(2, result.size)
   end
 
+  def test_get_annotations_hierarchy_levels
+    settings = OntologyRecommender.settings
+    original = settings.annotator_hierarchy_levels
+    input = 'hormone, pancreatic hormone'
+
+    settings.annotator_hierarchy_levels = 0
+    result = OntologyRecommender::Helpers::AnnotatorHelper.get_annotations(input, 1, ',', ['MCCLTEST-0'])
+    assert_equal(3, result.size)
+    assert(result.all? { |ann| ann.hierarchySize == 0 })
+
+    settings.annotator_hierarchy_levels = 5
+    result = OntologyRecommender::Helpers::AnnotatorHelper.get_annotations(input, 1, ',', ['MCCLTEST-0'])
+    assert_equal(3, result.size)
+    assert(result.any? { |ann| ann.hierarchySize > 0 })
+  ensure
+    settings.annotator_hierarchy_levels = original
+  end
+
   def test_get_keyword_annotations
     input = 'melanoma, white blood cell, arm, cavity of stomach, melanoma'
     delimiter = ','

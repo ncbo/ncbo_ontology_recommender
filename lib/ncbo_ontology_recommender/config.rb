@@ -37,6 +37,9 @@ module OntologyRecommender
     @settings.top_syns ||= 3
     @settings.top_props ||= 17
     # Other parameters
+    # Class hierarchy levels the Annotator expands for each annotation (0 disables expansion).
+    # Only feeds the hierarchySize reported per annotation, which no score uses; when 0 it is reported as 0.
+    @settings.annotator_hierarchy_levels ||= 0
     @settings.max_elements_set ||= 3
     @settings.max_results_single ||= 25
     @settings.max_results_sets ||= 25
