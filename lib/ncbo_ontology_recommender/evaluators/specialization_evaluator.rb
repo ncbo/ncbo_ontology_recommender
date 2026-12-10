@@ -30,7 +30,7 @@ module OntologyRecommender
             num_classes = get_number_of_classes(acr)
 
             if num_classes.nil? || num_classes == 0
-              @logger.info("Number of classes for #{acr} is #{num_classes}. Specialization score set to 0.")
+              @logger.debug("Number of classes for #{acr} is #{num_classes}. Specialization score set to 0.")
             else
               # For ALL the annotations done with the ontology...
               # anns.each { |ann| spec_score += get_annotation_score(ann) + (2 * ann.hierarchySize) }
