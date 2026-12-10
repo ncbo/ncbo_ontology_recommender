@@ -39,4 +39,15 @@ class TestSpecializationEvaluator < TestCase
     assert_equal(436, @@specialization_evaluator.send(:get_number_of_classes, 'ONTOMATEST-0'))
   end
 
+  def test_class_counts_cache
+    klass = OntologyRecommender::Evaluators::SpecializationEvaluator
+    logger = Logger.new(nil)
+    klass.clear_class_counts_cache
+    counts = klass.class_counts(logger)
+    assert_equal(810, counts['MCCLTEST-0'])
+    assert_same(counts, klass.class_counts(logger))
+    klass.clear_class_counts_cache
+    refute_same(counts, klass.class_counts(logger))
+  end
+
 end

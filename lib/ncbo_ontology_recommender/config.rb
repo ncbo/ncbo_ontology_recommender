@@ -25,6 +25,8 @@ module OntologyRecommender
     @settings.multiterm_score ||= 6
     # Specialization evaluation
     @settings.ws ||= 0.15
+    # Seconds to cache per-ontology class counts in-process (0 disables caching)
+    @settings.class_count_cache_ttl ||= 3600
     # Acceptance evaluation
     @settings.wa ||= 0.15
     @settings.w_bp ||= 0.50
