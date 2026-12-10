@@ -38,7 +38,9 @@ module OntologyRecommender
     @settings.top_props ||= 17
     # Other parameters
     # Class hierarchy levels the Annotator expands for each annotation (0 disables expansion).
-    # Only feeds the hierarchySize reported per annotation, which no score uses; when 0 it is reported as 0.
+    # Only feeds the hierarchySize reported per annotation, reported as 0 when disabled. No score uses it:
+    # the specialization evaluator dropped it in 2017 (ncbo/ncbo_ontology_recommender#2) because the
+    # Annotator reports wrong hierarchy sizes (ncbo/ncbo_annotator#3, still open).
     @settings.annotator_hierarchy_levels ||= 0
     @settings.max_elements_set ||= 3
     @settings.max_results_single ||= 25
