@@ -46,15 +46,16 @@ class TestAnnotatorHelper < TestCase
     original = settings.annotator_hierarchy_levels
     input = 'hormone, pancreatic hormone'
 
+    # Default: expansion on, as before the setting existed
+    assert_equal(5, original)
+    result = OntologyRecommender::Helpers::AnnotatorHelper.get_annotations(input, 1, ',', ['MCCLTEST-0'])
+    assert_equal(3, result.size)
+    assert(result.any? { |ann| ann.hierarchySize > 0 })
+
     settings.annotator_hierarchy_levels = 0
     result = OntologyRecommender::Helpers::AnnotatorHelper.get_annotations(input, 1, ',', ['MCCLTEST-0'])
     assert_equal(3, result.size)
     assert(result.all? { |ann| ann.hierarchySize == 0 })
-
-    settings.annotator_hierarchy_levels = 5
-    result = OntologyRecommender::Helpers::AnnotatorHelper.get_annotations(input, 1, ',', ['MCCLTEST-0'])
-    assert_equal(3, result.size)
-    assert(result.any? { |ann| ann.hierarchySize > 0 })
   ensure
     settings.annotator_hierarchy_levels = original
   end
