@@ -36,6 +36,13 @@ module OntologyRecommender
               # anns.each { |ann| spec_score += get_annotation_score(ann) + (2 * ann.hierarchySize) }
               # removing hierarchySize from the calculation for now. There is a bug that returns hierarchySize as 0 for some annotations
               # Ex: neocortex in MA ontology
+              # Disabled in 57be7c1 (ncbo/ncbo_ontology_recommender#2) because of ncbo/ncbo_annotator#3, still open:
+              # MA's neocortex should report 12 but reports 0. Deliberately not a config toggle while that bug stands,
+              # since it would score known-bad data. Re-enabling it later needs:
+              #   - ncbo/ncbo_annotator#3 fixed first;
+              #   - annotator_hierarchy_levels > 0 (config.rb), or hierarchySize is always 0 and the term does nothing;
+              #   - a re-check of recommendation quality, since it changes rankings.
+              # The original weight was 2.
               anns.each { |ann| spec_score += get_annotation_score(ann) }
 
               # Normalization by ontology size
