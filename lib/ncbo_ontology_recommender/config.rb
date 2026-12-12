@@ -40,8 +40,10 @@ module OntologyRecommender
     # Class hierarchy levels the Annotator expands for each annotation (0 disables expansion).
     # Only feeds the hierarchySize reported per annotation, reported as 0 when disabled. No score uses it:
     # the specialization evaluator dropped it in 2017 (ncbo/ncbo_ontology_recommender#2) because the
-    # Annotator reports wrong hierarchy sizes (ncbo/ncbo_annotator#3, still open).
-    @settings.annotator_hierarchy_levels ||= 0
+    # Annotator reports wrong hierarchy sizes (ncbo/ncbo_annotator#3, still open). Expansion costs one
+    # uncached triplestore query per level per request, so deployments that don't need hierarchySize
+    # can set this to 0.
+    @settings.annotator_hierarchy_levels ||= 5
     @settings.max_elements_set ||= 3
     @settings.max_results_single ||= 25
     @settings.max_results_sets ||= 25
