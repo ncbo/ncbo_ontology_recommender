@@ -42,7 +42,7 @@ GIT
 
 GIT
   remote: https://github.com/ncbo/ontologies_linked_data.git
-  revision: 0a79bfeb0474a06c8e6007fe990afb987640ddfb
+  revision: 046bab9a8507b7b504efd2c9d28eb533a86b88a2
   branch: master
   specs:
     ontologies_linked_data (0.0.1)
