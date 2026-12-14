@@ -17,12 +17,13 @@ module OntologyRecommender
         # Obtains the annotations done with all BioPortal ontologies. All these annotations will be used later, to
         # compute the maximum coverage score possible, which will be used to normalize the coverage score
         time_annotator = Time.now
+        hierarchy_levels = OntologyRecommender.settings.annotator_hierarchy_levels.to_i
         annotations = annotator.annotate(input, {
                                                   ontologies: ontologies,
                                                   semantic_types: [],
                                                   filter_integers: false,
-                                                  expand_class_hierarchy: true,
-                                                  expand_hierarchy_levels: 5,
+                                                  expand_class_hierarchy: hierarchy_levels > 0,
+                                                  expand_hierarchy_levels: hierarchy_levels,
                                                   expand_with_mappings: false,
                                                   min_term_size: 0,
                                                   whole_word_only: true,
