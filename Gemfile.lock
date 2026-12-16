@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/ncbo/goo.git
-  revision: 5b49a42253f874f6f4aacbd8ee5d4ca25687bc8f
+  revision: 7f73f015937a4ee46a26ad78c6826af435975470
   branch: development
   specs:
     goo (0.0.2)
@@ -22,7 +22,7 @@ GIT
 
 GIT
   remote: https://github.com/ncbo/ncbo_annotator.git
-  revision: 6632cda3069e6f988f7a2c787cfe45277d1faebf
+  revision: 23081e454a3d8883bbbc78a9716f138b4f98d8a3
   branch: develop
   specs:
     ncbo_annotator (0.0.1)
@@ -34,7 +34,7 @@ GIT
 
 GIT
   remote: https://github.com/ncbo/ontologies_linked_data.git
-  revision: 9ea03a2cbb5ee9f43e596c98f1f7d68b9e50de05
+  revision: 427c98a4f00200c7cb70642fe672e7b997bd6485
   branch: develop
   specs:
     ontologies_linked_data (0.0.1)
