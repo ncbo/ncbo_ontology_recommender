@@ -13,7 +13,7 @@ gem 'ncbo_annotator', github: 'ncbo/ncbo_annotator', branch: 'develop'
 gem 'ontologies_linked_data', github: 'ncbo/ontologies_linked_data', branch: 'develop'
 
 group :development do
-  gem 'ontoportal_testkit', github: 'alexskr/ontoportal_testkit', branch: 'main'
+  gem 'ontoportal_testkit', github: 'ncbo/ontoportal_testkit', branch: 'main'
   gem 'minitest'
   gem 'pry'
   gem 'simplecov'
